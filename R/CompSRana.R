@@ -135,7 +135,6 @@ CompSRanaPRL <- function(idx,
                          maxSR=NULL)
 {
     n <- nrow(adj.m);
-
     e <- exp.m[,idx];
     if (inherits(e, "Matrix")) {e <- as.vector(e);}
     s <- as.vector(adj.m %*% e);
@@ -158,19 +157,20 @@ CompSRanaPRL <- function(idx,
     S.v <- numeric(n);
     good <- which(s>0);
     S.v[good] <- log(s[good]) - rBlog[good]/s[good] ;
-
-    NS.v <- NULL;
-    if(local){
-        deg <- Matrix::rowSums(adj.m > 0);
-        NS.v <- numeric(n);
-        g2 <- which(deg > 1);
-        NS.v[g2] <- S.v[g2] / log(deg[g2]);
-    
-    }
     SR <- sum(invP.v * S.v);
+
+    locNS.v <- NULL; locS.v <- NULL;
+    if(local){
+        locS.v <- S.v;
+        deg <- Matrix::rowSums(adj.m > 0);
+        locNS.v <- numeric(n);
+        g2 <- which(deg > 1);
+        locNS.v[g2] <- S.v[g2] / log(deg[g2]);
+    }
+
     if(!is.null(maxSR)){ SR <- SR/maxSR ;}
 
-    return(list(sr=SR,inv=invP.v,locS=S.v,nlocS=NS.v));
+    return(list(sr=SR,inv=invP.v,locS=locS.v,nlocS=locNS.v));
 }
 
 CompNS <- function(p.v){
