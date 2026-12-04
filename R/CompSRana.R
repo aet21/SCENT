@@ -131,7 +131,7 @@ CompMaxSR <- function(integ.l){
 CompSRanaPRL <- function(idx,
                          exp.m,
                          adj.m,
-                         local=TRUE,
+                         local,
                          maxSR=NULL)
 {
     n <- nrow(adj.m);

@@ -1,11 +1,11 @@
 Package: SCENT
 Title: Single Cell Entropy
-Version: 1.1
+Version: 1.2
 Description: SCENT is an R-package for estimating differentiation
         potency of single cells from scRNA-Seq data. 
 Date: 2026-9-23
 Author:  Andrew E Teschendorff
-Maintainer: Andrew Teschendorff <andrew@picb.ac.cn>
+Maintainer: Andrew Teschendorff <andrew@sinh.ac.cn>
 Depends: R (>= 4.6)
 Imports: igraph, mclust, parallel, stats, Matrix, qlcMatrix, destiny, marray
 Suggests: roxygen2, BiocStyle, knitr, rmarkdown
